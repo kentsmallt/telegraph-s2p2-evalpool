@@ -1,0 +1,27 @@
+version: '1'
+kind: miner
+slug: truth-yahoo-finance-us-chart
+protocol: generic
+name: Yahoo Finance v8 Public Chart API (US Equities)
+description: Public, no-key Yahoo Finance v8 chart endpoint returning regularMarketPrice in USD for US-listed equities.
+base_url: https://query1.finance.yahoo.com
+auth:
+  type: none
+endpoints:
+- path: /v8/finance/chart/{symbol}
+  external_path: /v8/finance/chart/{symbol}?interval=1d&range=1d
+  method: GET
+  description: Latest US equity market price in USD (chart.result[0].meta.regularMarketPrice) for a US ticker (e.g. AAPL, MSFT, GOOGL, AMZN, NVDA).
+  intents:
+  - STOCK_PRICE_US_EQUITY
+  params:
+    path:
+      required:
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: Uppercase US equity ticker symbol (e.g. AAPL, MSFT, GOOGL, AMZN, NVDA).
+semantics:
+  supported_intents:
+  - STOCK_PRICE_US_EQUITY

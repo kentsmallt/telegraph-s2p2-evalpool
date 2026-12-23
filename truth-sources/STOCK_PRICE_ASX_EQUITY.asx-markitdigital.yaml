@@ -1,0 +1,27 @@
+version: '1'
+kind: miner
+slug: truth-asx-markitdigital
+protocol: generic
+name: ASX MarkitDigital Public Research API
+description: Official public, no-key ASX company header API returning current AUD share price (priceLast) for ASX-listed equities.
+base_url: https://asx.api.markitdigital.com
+auth:
+  type: none
+endpoints:
+- path: /asx-research/1.0/companies/{symbol}/header
+  external_path: /asx-research/1.0/companies/{symbol}/header
+  method: GET
+  description: Latest ASX share price in AUD (data.priceLast) for an ASX equity ticker (e.g. BHP, CBA, CSL, NAB, WBC).
+  intents:
+  - STOCK_PRICE_ASX_EQUITY
+  params:
+    path:
+      required:
+      - name: symbol
+        type: string
+        intents:
+        - '*'
+        description: Uppercase ASX ticker symbol without exchange suffix (e.g. BHP, CBA, CSL, NAB, WBC).
+semantics:
+  supported_intents:
+  - STOCK_PRICE_ASX_EQUITY
